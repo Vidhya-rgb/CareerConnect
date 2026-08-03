@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-
+import API from "../services/api";
 function Dashboard() {
   const [jobs, setJobs] = useState([]);
 
@@ -15,53 +14,47 @@ function Dashboard() {
 
   // Fetch Jobs
   const fetchJobs = async () => {
-    try {
-      const res = await axios.get(
-        "http://localhost:5000/api/jobs");
-      setJobs(res.data);
-    } catch (err) {
-      console.log(err);
-      alert("Failed to load jobs");
-    }
-  };
+  try {
+    const res = await API.get("/jobs");
+    setJobs(res.data);
+  } catch (err) {
+    console.log(err);
+    alert("Failed to load jobs");
+  }
+};
 
   const fetchApplications = async () => {
-    try {
-      const token = localStorage.getItem("token");
+  try {
+    const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:5000/api/applications/my", 
-        {
-         headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const res = await API.get("/applications/my", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
     console.log("Fetching applications...");
-   console.log(res.data);
+    console.log(res.data);
 
-      setApplications(res.data);
-    } catch (err) {
-       console.log("Error:", err.response?.data);
-       console.log("Status:", err.response?.status);
-       console.log("Token:", localStorage.getItem("token"));
-       alert(JSON.stringify(err.response?.data));
-    }
-  };
+    setApplications(res.data);
+  } catch (err) {
+    console.log("Error:", err.response?.data);
+    console.log("Status:", err.response?.status);
+    console.log("Token:", localStorage.getItem("token"));
+    alert(JSON.stringify(err.response?.data));
+  }
+};
+
 
   const fetchSavedJobs = async () => {
   try {
     const token = localStorage.getItem("token");
 
-    const res = await axios.get(
-      "http://localhost:5000/api/saved-jobs/my",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const res = await API.get("/saved-jobs/my", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
     setSavedJobs(res.data);
   } catch (err) {
@@ -74,8 +67,8 @@ const applyJob = async (jobId) => {
   try {
     const token = localStorage.getItem("token");
 
-    const res = await axios.post(
-      "http://localhost:5000/api/applications/apply",
+    const res = await API.post(
+      "/applications/apply",
       {
         job_id: jobId,
       },
@@ -96,6 +89,7 @@ const applyJob = async (jobId) => {
     );
   }
 };
+
 
 return (
   <div className="container-fluid">
