@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import API from "../services/api";
 
 function Register() {
   const [name, setName] = useState("");
@@ -8,24 +8,21 @@ function Register() {
   const [role, setRole] = useState("Student");
 
   const handleRegister = async () => {
-    try {
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        {
-          name,
-          email,
-          password,
-          role,
-        }
-      );
+  try {
+    const res = await API.post("/auth/register", {
+      name,
+      email,
+      password,
+      role,
+    });
 
-      alert(res.data.message);
-      window.location.href = "/";
-    } catch (err) {
-      console.log(err);
-      alert(JSON.stringify(err.response?.data || err.message));
-    }
-  };
+    alert(res.data.message);
+    window.location.href = "/";
+  } catch (err) {
+    console.log(err);
+    alert(JSON.stringify(err.response?.data || err.message));
+  }
+};
 
   return (
     <div
