@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import API from "../services/api";
 
 function Jobs() {
   const [jobs, setJobs] = useState([]);
@@ -13,7 +13,8 @@ function Jobs() {
   // Fetch All Jobs
   const fetchJobs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/jobs");
+      const res = await
+       API.get("/jobs");
       setJobs(res.data);
     } catch (err) {
       console.log(err);
@@ -29,9 +30,9 @@ function Jobs() {
         return;
       }
 
-      const res = await axios.get(
-        `http://localhost:5000/api/jobs/search?keyword=${keyword}`
-      );
+     const res = await API.get(
+      `/jobs/search?keyword=${keyword}`
+    );
 
       setJobs(res.data.jobs);
     } catch (err) {
@@ -51,14 +52,14 @@ function Jobs() {
 
       if (!confirmDelete) return;
 
-      const res = await axios.delete(
-        `http://localhost:5000/api/jobs/delete/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await API.delete(
+       `/jobs/delete/${id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       alert(res.data.message);
       fetchJobs();
@@ -72,17 +73,17 @@ function Jobs() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.post(
-        "http://localhost:5000/api/saved-jobs/save",
-        {
-          job_id: jobId,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await API.post(
+       "/saved-jobs/save",
+  {
+    job_id: jobId,
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       alert(res.data.message);
     } catch (err) {
