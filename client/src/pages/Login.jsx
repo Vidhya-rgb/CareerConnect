@@ -19,7 +19,8 @@ function Login() {
 
     window.location.href = "/dashboard";
   } catch (err) {
-    alert(err.response?.data?.message || "Login Failed");
+    console.log(err);
+    alert(JSON.stringify(err.response?.data || err.message));
   }
 };
 

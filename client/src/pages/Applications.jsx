@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../services/api";
 
 function Applications() {
   const [applications, setApplications] = useState([]);
@@ -12,14 +12,11 @@ function Applications() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:5000/api/applications/my",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await API.get("/applications/my", {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
 
       setApplications(res.data);
     } catch (err) {
